@@ -1,0 +1,13 @@
+// Hello World and CHAI's five core data types
+
+RECIPE Main {
+    INGREDIENT WHOLE cups = 3;
+    INGREDIENT DECIMAL temperature = 98.5;
+    INGREDIENT LETTER grade = 'A';
+    INGREDIENT TEXT teaName = "Masala Chai";
+    INGREDIENT BOOLEAN ready = TRUE;
+
+    SERVE("Hello CHAI!");
+    SERVE("Tea: ", teaName, " | Cups: ", cups, " | Temp: ", temperature);
+    SERVE("Grade: ", grade, " | Ready: ", ready);
+}

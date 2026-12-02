@@ -1,0 +1,36 @@
+// Functions (recursion + parameter-type overloading) and 1D arrays
+
+METHOD WHOLE factorial(WHOLE n) {
+    IF (n <= 1) {
+        RETURN 1;
+    }
+    RETURN n * factorial(n - 1);
+}
+
+METHOD WHOLE combine(WHOLE a, WHOLE b) {
+    RETURN a + b;
+}
+
+METHOD DECIMAL combine(DECIMAL a, DECIMAL b) {
+    RETURN a + b;
+}
+
+METHOD VOID banner(TEXT title) {
+    SERVE("=== ", title, " ===");
+}
+
+RECIPE Main {
+    banner("Arrays & Methods");
+
+    INGREDIENT WHOLE nums[4] = {10, 20, 30, 40};
+    SET nums[1] = 25;
+
+    INGREDIENT WHOLE sum = 0;
+    REPEAT (INGREDIENT WHOLE i = 0; i < 4; SET i = i + 1) {
+        SET sum = combine(sum, nums[i]);
+    }
+
+    SERVE("Array sum: ", sum);
+    SERVE("Factorial(5): ", factorial(5));
+    SERVE("Overloaded DECIMAL combine: ", combine(2, 3.5));
+}

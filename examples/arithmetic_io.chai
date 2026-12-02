@@ -1,0 +1,23 @@
+// Arithmetic operations, WHOLE -> DECIMAL widening, and TAKE / SERVE I/O
+
+RECIPE Main {
+    INGREDIENT WHOLE a;
+    INGREDIENT WHOLE b;
+
+    SERVE("Enter two whole numbers:");
+    TAKE(a);
+    TAKE(b);
+
+    INGREDIENT WHOLE sum = a + b;
+    INGREDIENT WHOLE diff = a - b;
+    INGREDIENT WHOLE prod = a * b;
+    INGREDIENT WHOLE quot = a / b;
+    INGREDIENT WHOLE rem = a % b;
+    INGREDIENT DECIMAL avg = (a + b) / 2.0;
+
+    SERVE("Sum: ", sum);
+    SERVE("Diff: ", diff);
+    SERVE("Prod: ", prod);
+    SERVE("Int Quot: ", quot, " | Mod: ", rem);
+    SERVE("Decimal Avg: ", avg);
+}

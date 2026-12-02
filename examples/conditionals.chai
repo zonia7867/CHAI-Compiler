@@ -1,0 +1,19 @@
+// IF / OTHERWISE IF / OTHERWISE and nested IF statements
+
+RECIPE Main {
+    INGREDIENT WHOLE score = 84;
+    INGREDIENT BOOLEAN hasBonus = TRUE;
+
+    IF (score >= 90) {
+        SERVE("Tier: Gold");
+    } OTHERWISE IF (score >= 75) {
+        SERVE("Tier: Silver");
+        IF (hasBonus AND score >= 80) {
+            SERVE("Bonus: Distinction!");
+        } OTHERWISE {
+            SERVE("No bonus");
+        }
+    } OTHERWISE {
+        SERVE("Tier: Practice");
+    }
+}

@@ -1,0 +1,44 @@
+// Comprehensive CHAI program combining types, control flow, loops, functions, and arrays
+
+METHOD DECIMAL applyDiscount(DECIMAL total, WHOLE percent) {
+    RETURN total - (total * (percent / 100.0));
+}
+
+METHOD WHOLE maxInOrder(WHOLE a, WHOLE b) {
+    IF (a >= b) {
+        RETURN a;
+    }
+    RETURN b;
+}
+
+RECIPE Main {
+    INGREDIENT TEXT shop = "CHAI House";
+    INGREDIENT WHOLE prices[3] = {120, 150, 90};
+    INGREDIENT WHOLE subtotal = 0;
+    INGREDIENT WHOLE highest = prices[0];
+
+    SERVE("Welcome to ", shop);
+
+    REPEAT (INGREDIENT WHOLE i = 0; i < 3; SET i = i + 1) {
+        SET subtotal = subtotal + prices[i];
+        SET highest = maxInOrder(highest, prices[i]);
+    }
+
+    INGREDIENT DECIMAL finalBill = subtotal;
+    IF (subtotal >= 300) {
+        SET finalBill = applyDiscount(subtotal, 10);
+        SERVE("10% discount applied!");
+    } OTHERWISE {
+        SERVE("Standard billing");
+    }
+
+    CHOOSE (highest) {
+        CASE 150:
+            SERVE("Top item: Special Saffron Chai");
+            BREAK;
+        DEFAULT:
+            SERVE("Top item price: ", highest);
+    }
+
+    SERVE("Subtotal: ", subtotal, " | Final Bill: ", finalBill);
+}

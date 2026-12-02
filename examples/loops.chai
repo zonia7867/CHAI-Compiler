@@ -1,0 +1,25 @@
+// REPEAT (for-style), WHILE, and DO-WHILE loops with BREAK
+
+RECIPE Main {
+    SERVE("REPEAT loop:");
+    REPEAT (INGREDIENT WHOLE i = 1; i <= 5; SET i = i + 1) {
+        IF (i == 4) {
+            BREAK;
+        }
+        SERVE("  i = ", i);
+    }
+
+    SERVE("WHILE countdown:");
+    INGREDIENT WHOLE count = 3;
+    WHILE (count > 0) {
+        SERVE("  count = ", count);
+        SET count = count - 1;
+    }
+
+    SERVE("DO-WHILE post-test:");
+    INGREDIENT WHOLE step = 1;
+    DO {
+        SERVE("  executed step ", step);
+        SET step = step + 1;
+    } WHILE (step <= 2);
+}

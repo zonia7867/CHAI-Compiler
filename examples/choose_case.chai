@@ -1,0 +1,19 @@
+// CHOOSE / CASE / DEFAULT with explicit BREAK (no implicit fall-through)
+
+RECIPE Main {
+    INGREDIENT WHOLE orderCode = 2;
+
+    CHOOSE (orderCode) {
+        CASE 1:
+            SERVE("Selected: Classic Chai");
+            BREAK;
+        CASE 2:
+            SERVE("Selected: Cardamom Chai");
+            BREAK;
+        CASE 3:
+            SERVE("Selected: Kashmiri Chai");
+            BREAK;
+        DEFAULT:
+            SERVE("Selected: House Special");
+    }
+}
